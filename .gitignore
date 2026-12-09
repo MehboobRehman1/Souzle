@@ -1,0 +1,9 @@
+# Raw design export archives & reference folders
+stitch_sauzle_food_takeaway_landing_page.zip
+stitch_sauzle_food_takeaway_landing_page/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

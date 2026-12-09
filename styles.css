@@ -1,0 +1,1055 @@
+/* SAUZLE — Brand Theme Variables, Typography, Motion Choreography & Accessibility */
+
+:root {
+  --header-height: 64px;
+
+  /* Core SAUZLE Brand Palette */
+  --sauzle-green: #084D34;
+  --sauzle-green-hover: #063B27;
+  --sauzle-green-muted: #2B5E4A;
+  --sauzle-mango: #FFD23F;
+  --sauzle-mango-hover: #F4C324;
+  --sauzle-tangerine: #FF7A00;
+  --sauzle-cream: #FFF3E4;
+  --sauzle-cream-container: #F6E6D2;
+  --sauzle-cream-high: #EDD7BC;
+  --sauzle-cream-muted: #DFD1BE;
+  --sauzle-error: #C93B1E;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 80px;
+  }
+}
+
+/* Use overflow-x: clip (not hidden) so position: sticky works cleanly everywhere */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--sauzle-cream);
+  color: var(--sauzle-green);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+/* Material Symbols alignment */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Fluid Section Typography (Baloo 2 Bold) */
+.section-display {
+  font-size: clamp(2rem, 4.4vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.menu-heading-compact {
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.section-headline {
+  font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--sauzle-green);
+  color: var(--sauzle-cream);
+  border: 2px solid var(--sauzle-mango);
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* =========================================================
+   HEADER: HAND-DRAWN OVAL + PEN FLICK OVERLAY (DEEP GREEN)
+   ========================================================= */
+.nav-active-oval {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  opacity: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.nav-active-oval.is-ready {
+  opacity: 1;
+}
+
+.nav-oval-stroke {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 0;
+}
+
+.nav-flick-1,
+.nav-flick-2 {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+
+.nav-active-oval.is-drawing .nav-oval-stroke {
+  animation: nav-oval-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nav-active-oval.is-drawing .nav-flick-1 {
+  animation: nav-flick-draw 180ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.nav-active-oval.is-drawing .nav-flick-2 {
+  animation: nav-flick-draw 180ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+}
+
+@keyframes nav-oval-draw {
+  from {
+    stroke-dashoffset: 440;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nav-flick-draw {
+  from {
+    stroke-dashoffset: 40;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   HERO: WARM CREAM BASE, MANGO BACKDROP SHAPE,
+   ROUNDED BALOO 2 HEADLINE & ROTATING FOOD CUTOUTS
+   ========================================================= */
+.hero-section {
+  min-height: 0;
+  background-color: var(--sauzle-cream);
+  color: var(--sauzle-green);
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    min-height: clamp(540px, calc(88vh - var(--header-height)), 740px);
+  }
+}
+
+/* Large smooth rounded Mango shape behind rotating food cutouts (Desktop) */
+@media (min-width: 1024px) {
+  .hero-mango-shape {
+    position: absolute;
+    right: -4%;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: clamp(460px, 47vw, 760px);
+    height: clamp(410px, 68vh, 560px);
+    background-color: var(--sauzle-mango);
+    border-radius: 260px 0 0 260px;
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
+.hero-staggered-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.15rem, 16vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-staggered-headline {
+    font-size: clamp(4.75rem, 11.5vw, 6.8rem);
+    line-height: 0.87;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-staggered-headline {
+    font-size: clamp(6.3rem, 11.8vw, 11.6rem);
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+  }
+}
+
+.hero-line {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  white-space: nowrap;
+}
+
+.hero-line-1,
+.hero-line-2,
+.hero-line-3 {
+  padding-left: 0;
+}
+
+/* Reserve exact space for all 3 lines during one-time line-by-line typing */
+.hero-line-text-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-type-ghost {
+  visibility: hidden;
+  user-select: none;
+}
+
+.hero-type-live {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+/* 3 Hand-Drawn Deep-Green Doodles anchored directly to their headline rows */
+.hero-doodle {
+  display: inline-block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+}
+
+.hero-doodle-rigatoni {
+  width: clamp(3.2rem, 8.6vw, 8.4rem);
+  margin-left: clamp(0.45rem, 1.3vw, 1.35rem);
+  margin-top: clamp(-0.55rem, -1.2vw, -1.4rem);
+  animation:
+    doodle-enter-rigatoni 650ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both,
+    doodle-rigatoni-tilt 8.5s ease-in-out 2.2s infinite;
+}
+
+.hero-doodle-wrap {
+  width: clamp(2.6rem, 6.2vw, 6.2rem);
+  margin-left: clamp(0.35rem, 1.1vw, 1.1rem);
+  margin-top: clamp(-0.2rem, -0.5vw, -0.45rem);
+  animation:
+    doodle-enter-wrap 650ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both,
+    doodle-wrap-tilt 9.2s ease-in-out 3.6s infinite;
+}
+
+.hero-doodle-wing {
+  width: clamp(2.8rem, 7.2vw, 7rem);
+  margin-left: clamp(0.4rem, 1.2vw, 1.15rem);
+  margin-top: clamp(-0.2rem, -0.5vw, -0.45rem);
+  animation:
+    doodle-enter-wing 650ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both,
+    doodle-wing-tilt 9.8s ease-in-out 4.8s infinite;
+}
+
+@keyframes doodle-enter-rigatoni {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.84) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes doodle-enter-wrap {
+  from {
+    opacity: 0;
+    transform: rotate(14deg) scale(0.84) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes doodle-enter-wing {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(0.84) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes doodle-rigatoni-tilt {
+  0%, 74%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  80% {
+    transform: rotate(-7deg) translateY(-4px);
+  }
+  86% {
+    transform: rotate(4deg) translateY(1px);
+  }
+  92% {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+}
+
+@keyframes doodle-wrap-tilt {
+  0%, 72%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  78% {
+    transform: rotate(7deg) translateY(-3px);
+  }
+  85% {
+    transform: rotate(-4deg) translateY(1px);
+  }
+  91% {
+    transform: rotate(1.5deg) translateY(0);
+  }
+}
+
+@keyframes doodle-wing-tilt {
+  0%, 72%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  78% {
+    transform: rotate(8deg) translateY(-4px);
+  }
+  85% {
+    transform: rotate(-4deg) translateY(1px);
+  }
+  91% {
+    transform: rotate(1.5deg) translateY(0);
+  }
+}
+
+/* Right-Aligned Rotating Hand-Held Food Stage (Foreground above headline, Mango behind both) */
+.hero-food-stage {
+  position: relative;
+  width: 100%;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Mobile-locked Mango backdrop directly behind the food stage */
+.hero-food-stage::before {
+  content: "";
+  position: absolute;
+  right: -4%;
+  top: 2%;
+  width: 92%;
+  max-width: 520px;
+  height: 84%;
+  background-color: var(--sauzle-mango);
+  border-radius: 140px 0 0 140px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-food-frame {
+  position: relative;
+  width: min(98vw, 540px);
+  aspect-ratio: 16 / 10;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .hero-food-stage {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(500px, 54vw, 860px);
+    margin-top: 0;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  .hero-food-stage::before {
+    display: none;
+  }
+
+  .hero-food-frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.hero-food-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(14%, 0, 0) scale(0.985);
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 460ms ease;
+  will-change: transform, opacity;
+}
+
+.hero-food-slide.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 2;
+}
+
+.hero-food-slide.is-exiting {
+  opacity: 0;
+  transform: translate3d(10%, 0, 0) scale(0.985);
+  z-index: 1;
+}
+
+.hero-food-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  transform-origin: right center;
+  filter: drop-shadow(0 18px 26px rgba(8, 77, 52, 0.18));
+}
+
+.hero-food-img--wrap {
+  transform: scale(1.04) translateY(0%);
+}
+
+.hero-food-img--soda {
+  transform: scale(1.38) translateY(-3%);
+}
+
+.hero-food-img--pasta {
+  transform: scale(1.3) translateY(-2%);
+}
+
+@media (min-width: 1024px) {
+  .hero-food-img--wrap {
+    transform: scale(1.06) translateX(2%) translateY(0%);
+  }
+
+  .hero-food-img--soda {
+    transform: scale(1.52) translateX(2%) translateY(-4%);
+  }
+
+  .hero-food-img--pasta {
+    transform: scale(1.68) translateX(4%) translateY(-3%);
+  }
+}
+
+.hero-rotation-controls {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-rotation-controls {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -1.1rem;
+    padding-right: 0;
+    margin-top: 0;
+  }
+}
+
+.hero-slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 2px solid var(--sauzle-green);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hero-slide-dot.is-active {
+  background: var(--sauzle-green);
+  transform: scale(1.15);
+}
+
+/* Marquee Ticker (Deep Forest Green bar + Mango Yellow Baloo 2 text) */
+@keyframes sauzle-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: sauzle-marquee 22s linear infinite;
+}
+
+.ticker-wrapper:hover .ticker-track,
+.ticker-wrapper:focus-within .ticker-track,
+.ticker-wrapper[data-paused="true"] .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-static {
+  display: none;
+}
+
+/* =========================================================
+   OUR STORY SECTION (TWO-COLUMN LAYOUT + TIMED SCROLL REVEAL)
+   Timeline on first viewport entry:
+   - 0ms:    OUR STORY eyebrow + orange underline draw
+   - 250ms:  Headline -> paragraph -> button upward fade
+   - 450ms:  Mango peek -> oval photo opens from center -> orange outline draws
+   - 850ms:  Curly orange arrow draws slowly toward text
+   - 1400ms: Chef hat pops on upper-right -> 1600ms: Rigatoni pops on lower-left
+   ========================================================= */
+.story-heading {
+  font-size: clamp(2.95rem, 6.1vw, 5.45rem);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 540ms ease 250ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
+}
+
+.story-eyebrow-wrap {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 400ms ease 0ms,
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+
+.story-underline-path {
+  stroke-dasharray: 190;
+  stroke-dashoffset: 190;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.story-body {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 540ms ease 390ms,
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1) 390ms;
+}
+
+.story-cta-wrap {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms ease 520ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 520ms;
+}
+
+.story-visual-wrap {
+  isolation: isolate;
+}
+
+/* Mango crescent shape peeking behind top-right edge of oval */
+.story-mango-peek {
+  position: absolute;
+  top: 2%;
+  right: 1%;
+  width: 68%;
+  height: 76%;
+  border-radius: 52% 48% 48% 52% / 50% 50% 50% 50%;
+  background-color: var(--sauzle-mango);
+  transform: rotate(10deg) scale(0.86);
+  opacity: 0;
+  z-index: 1;
+  transition:
+    opacity 540ms ease 450ms,
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 450ms;
+}
+
+/* Oval photo container that opens smoothly from the center */
+.story-oval-mask {
+  position: absolute;
+  inset: 5% 4% 4% 4%;
+  border-radius: 50% / 50%;
+  overflow: hidden;
+  z-index: 2;
+  background-color: var(--sauzle-cream-container);
+  clip-path: ellipse(0% 0% at 50% 50%);
+  transition: clip-path 1050ms cubic-bezier(0.22, 1, 0.36, 1) 520ms;
+}
+
+.story-kitchen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1.13);
+  display: block;
+}
+
+/* Orange oval outline drawing around the photo */
+.story-oval-outline {
+  position: absolute;
+  inset: 3.5% 2.5% 2.5% 2.5%;
+  width: 95%;
+  height: 94%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.story-oval-stroke {
+  stroke-dasharray: 1620;
+  stroke-dashoffset: 1620;
+  transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 620ms;
+}
+
+/* Curly orange arrow above & slightly left of oval pointing toward text */
+.story-curly-arrow {
+  position: absolute;
+  top: -5%;
+  left: -4%;
+  width: 28%;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.story-arrow-path {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1) 850ms;
+}
+
+.story-arrow-head {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1) 1560ms;
+}
+
+/* Chef hat anchored to upper-right edge */
+.story-doodle-chef {
+  position: absolute;
+  top: -4%;
+  right: 1%;
+  width: 21%;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.76) rotate(12deg);
+  transition:
+    opacity 420ms ease 1400ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms;
+}
+
+/* Rigatoni anchored to lower-left edge */
+.story-doodle-rigatoni {
+  position: absolute;
+  bottom: -4%;
+  left: -2%;
+  width: 22%;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.76) rotate(-12deg);
+  transition:
+    opacity 420ms ease 1600ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms;
+}
+
+/* Revealed (settled final state — no looping or flashing) */
+.story-section.is-revealed .story-eyebrow-wrap,
+.story-section.is-revealed .story-heading,
+.story-section.is-revealed .story-body,
+.story-section.is-revealed .story-cta-wrap {
+  opacity: 1;
+  transform: none;
+}
+
+.story-section.is-revealed .story-underline-path {
+  stroke-dashoffset: 0;
+}
+
+.story-section.is-revealed .story-mango-peek {
+  opacity: 1;
+  transform: rotate(10deg) scale(1);
+}
+
+.story-section.is-revealed .story-oval-mask {
+  clip-path: ellipse(50% 50% at 50% 50%);
+}
+
+.story-section.is-revealed .story-oval-stroke {
+  stroke-dashoffset: 0;
+}
+
+.story-section.is-revealed .story-arrow-path,
+.story-section.is-revealed .story-arrow-head {
+  stroke-dashoffset: 0;
+}
+
+.story-section.is-revealed .story-doodle-chef,
+.story-section.is-revealed .story-doodle-rigatoni {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* =========================================================
+   OUR FAVES MENU SECTION (4 TALL WAVY CARDS + STAGGERED REVEAL)
+   - Stationary wavy card containers (Orange · Mango · Orange · Mango)
+   - Heading reveals left-to-right on first view
+   - Card contents (food, rays, title, copy, button) reveal inside shape
+   - Reduced-motion shows settled final state immediately
+   ========================================================= */
+.faves-heading-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.faves-heading {
+  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.25;
+  transition:
+    clip-path 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease;
+}
+
+.faves-section.is-revealed .faves-heading {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.fave-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 414 / 646;
+  isolation: isolate;
+}
+
+.fave-card-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.fave-card-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13% 10% 11%;
+  text-align: center;
+}
+
+.fave-card-media {
+  position: relative;
+  width: 100%;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 460ms ease var(--card-delay, 320ms),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 320ms);
+}
+
+.fave-rays {
+  position: absolute;
+  width: 34px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fave-rays-tl {
+  top: 2%;
+  left: 4%;
+}
+
+.fave-rays-tr {
+  top: 2%;
+  right: 4%;
+}
+
+.fave-food-img {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(8, 77, 52, 0.24));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Calibrated against Wings (84.0%w x 74.8%h at scale 1.14 = benchmark):
+   - Wraps (70.1%w x 73.6%h) -> scale 1.36 matches Wings width
+   - Pasta (63.9%w x 71.3%h) -> scale 1.48 matches Wings width
+   - Orange Juice (28.0%w x 78.0%h) -> scale 1.34 makes the glass visibly taller while keeping natural proportions */
+.fave-food-img--wraps {
+  transform: scale(1.36);
+}
+
+.fave-food-img--wings {
+  transform: scale(1.14);
+}
+
+.fave-food-img--pasta {
+  transform: scale(1.48) translateY(-2%);
+}
+
+.fave-food-img--juice {
+  transform: scale(1.34) translateY(-2%);
+}
+
+.fave-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 420ms ease calc(var(--card-delay, 320ms) + 180ms),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--card-delay, 320ms) + 180ms);
+}
+
+.fave-card-cta-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 400ms ease calc(var(--card-delay, 320ms) + 320ms),
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--card-delay, 320ms) + 320ms);
+}
+
+.fave-order-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88%;
+  min-height: 46px;
+  border-radius: 9999px;
+  background-color: var(--sauzle-green);
+  color: var(--sauzle-cream);
+  border: 2px solid var(--sauzle-green);
+  padding: 0.6rem 1.25rem;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.fave-order-btn:hover {
+  background-color: var(--sauzle-green-hover);
+  transform: translateY(-2px);
+}
+
+.fave-order-btn:active {
+  transform: translateY(0);
+}
+
+/* Revealed state (stays settled permanently) */
+.faves-section.is-revealed .fave-card-media,
+.faves-section.is-revealed .fave-card-copy,
+.faves-section.is-revealed .fave-card-cta-wrap {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   REDUCED MOTION — CLEAN STATIC LAYOUT
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track {
+    display: none;
+  }
+
+  .ticker-static {
+    display: flex;
+  }
+
+  .nav-active-oval {
+    transition: none !important;
+  }
+
+  .nav-active-oval.is-drawing .nav-oval-stroke,
+  .nav-active-oval.is-drawing .nav-flick-1,
+  .nav-active-oval.is-drawing .nav-flick-2 {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .hero-doodle-rigatoni,
+  .hero-doodle-wrap,
+  .hero-doodle-wing {
+    animation: none !important;
+  }
+
+  .hero-food-slide {
+    transition: none !important;
+  }
+
+  .faves-heading,
+  .fave-card-media,
+  .fave-card-copy,
+  .fave-card-cta-wrap,
+  .story-eyebrow-wrap,
+  .story-underline-path,
+  .story-heading,
+  .story-body,
+  .story-cta-wrap,
+  .story-mango-peek,
+  .story-oval-mask,
+  .story-oval-stroke,
+  .story-arrow-path,
+  .story-arrow-head,
+  .story-doodle-chef,
+  .story-doodle-rigatoni {
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .story-mango-peek {
+    transform: rotate(10deg) !important;
+  }
+}
+
+/* =========================================================
+   MOBILE STICKY BAG BAR & DRAWER / SHEET SAFE AREA
+   ========================================================= */
+.mobile-sticky-bag-bar {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.drawer-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92dvh;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  border-top: 2px solid var(--sauzle-green);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 640px) {
+  .drawer-panel {
+    left: auto;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    max-width: 28rem;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-top: 0;
+    border-left: 2px solid var(--sauzle-green);
+    padding-bottom: 0;
+  }
+}
+
+.footer-safe-pad {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .footer-safe-pad {
+    padding-bottom: 4rem;
+  }
+}
+
+/* Crisp visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--sauzle-green);
+  outline-offset: 2px;
+}
+
+.bg-forest a:focus-visible,
+.bg-forest button:focus-visible,
+.menu-panel--green a:focus-visible,
+.menu-panel--green button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible {
+  outline-color: var(--sauzle-mango);
+}

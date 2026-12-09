@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SAUZLE — Pasta. Wraps. Wings.</title>
+  <meta name="description" content="SAUZLE takeaway — Creamy Garlic Pasta, Toasted Chicken Wrap, Crispy Wings, Classic Fries, and chilled Drinks cooked hot to order.">
+
+  <!-- Preconnect to font & image origins for faster paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+
+  <!-- Brand Fonts: Baloo 2 Bold (brand voice) + Manrope Regular (descriptions & forms) -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS with SAUZLE Branding Board Theme Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest': '#084D34',
+            'forest-hover': '#063B27',
+            'forest-muted': '#2B5E4A',
+            'mango': '#FFD23F',
+            'mango-hover': '#F4C324',
+            'tangerine': '#FF7A00',
+            'cream': '#FFF3E4',
+            'cream-container': '#F6E6D2',
+            'cream-high': '#EDD7BC',
+            'cream-muted': '#DFD1BE',
+            'error': '#C93B1E',
+            'outline-variant': '#D6C2AA',
+          },
+          fontFamily: {
+            'display': ['"Baloo 2"', 'sans-serif'],
+            'headline': ['"Baloo 2"', 'sans-serif'],
+            'brand': ['"Baloo 2"', 'sans-serif'],
+            'title': ['"Manrope"', 'sans-serif'],
+            'body': ['"Manrope"', 'sans-serif'],
+            'label': ['"Manrope"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cream text-forest font-body antialiased selection:bg-mango selection:text-forest">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Polite live region for screen-reader bag announcements -->
+  <div id="sr-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. WARM-CREAM STICKY HEADER (Deep-Green Logo & Nav + Hand-Drawn Oval · Bag + Mango Order Now) -->
+    <header class="sticky top-0 z-40 bg-cream text-forest border-b border-forest/15">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 h-16 md:h-20 grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <!-- Left: Deep-Green SAUZLE Wordmark (aligned with hero content) -->
+        <div class="flex items-center justify-start">
+          <a href="#top" class="inline-flex items-center shrink-0 rounded-md" aria-label="SAUZLE home">
+            <img
+              src="assets/sauzle-logo-green.png"
+              alt="SAUZLE"
+              width="142"
+              height="53"
+              class="w-[104px] sm:w-[116px] md:w-[144px] h-auto object-contain block"
+            >
+          </a>
+        </div>
+
+        <!-- Center: Baloo 2 Live Text Nav + Separate Deep-Green Hand-Drawn Oval SVG Layer -->
+        <nav
+          id="primary-nav"
+          aria-label="Primary navigation"
+          class="hidden md:flex items-center justify-center gap-7 lg:gap-10 relative py-2"
+        >
+          <span
+            id="nav-active-oval"
+            aria-hidden="true"
+            class="nav-active-oval pointer-events-none"
+          >
+            <svg viewBox="0 0 180 76" fill="none" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+              <path
+                class="nav-oval-stroke"
+                d="M 16 40 C 14 17, 52 10, 92 10 C 136 10, 168 18, 166 40 C 164 60, 130 67, 88 67 C 46 67, 17 59, 16 40 Z"
+                stroke="#084D34"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                class="nav-flick-1"
+                d="M 106 16 L 116 3"
+                stroke="#FF7A00"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              />
+              <path
+                class="nav-flick-2"
+                d="M 113 21 L 127 4"
+                stroke="#FF7A00"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <a
+            href="#top"
+            data-nav-target="top"
+            aria-current="page"
+            class="nav-link relative z-10 inline-flex items-center justify-center font-brand font-bold text-base lg:text-lg text-forest px-4 py-1 rounded-full transition-opacity hover:opacity-80"
+          >
+            Home
+          </a>
+          <a
+            href="#menu"
+            data-nav-target="menu"
+            class="nav-link relative z-10 inline-flex items-center justify-center font-brand font-bold text-base lg:text-lg text-forest px-4 py-1 rounded-full transition-opacity hover:opacity-80"
+          >
+            Menu
+          </a>
+          <a
+            href="#how-to-order"
+            data-nav-target="how-to-order"
+            class="nav-link relative z-10 inline-flex items-center justify-center font-brand font-bold text-base lg:text-lg text-forest px-4 py-1 rounded-full transition-opacity hover:opacity-80"
+          >
+            How to order
+          </a>
+        </nav>
+
+        <!-- Right: Bag + Live Count & Mango Order Now Button -->
+        <div class="flex items-center justify-end gap-2 sm:gap-3">
+          <button
+            id="header-bag-btn"
+            type="button"
+            aria-label="Open takeaway bag, 0 items"
+            class="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] rounded-full bg-cream text-forest border-2 border-forest px-3 sm:px-4 py-1.5 font-brand font-bold text-sm sm:text-base transition-transform duration-150 hover:bg-cream-container hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Bag</span>
+            <span
+              id="header-bag-count"
+              class="inline-flex items-center justify-center min-w-6 h-6 rounded-full bg-mango text-forest border border-forest px-1.5 font-body font-bold text-xs tabular-nums"
+            >0</span>
+          </button>
+
+          <a
+            href="#menu"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full bg-mango text-forest border-2 border-forest px-4 sm:px-6 py-2 font-brand font-bold text-sm sm:text-base shrink-0 transition-transform duration-150 hover:bg-mango-hover hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Order now</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Compact Nav Strip -->
+      <div class="md:hidden border-t border-forest/10 bg-cream px-4 py-1.5">
+        <nav aria-label="Mobile navigation" class="flex items-center justify-center gap-5">
+          <a href="#top" data-mobile-nav="top" class="mobile-nav-link font-brand font-bold text-sm text-forest px-3 py-0.5 rounded-full border-2 border-forest bg-mango/60">Home</a>
+          <a href="#menu" data-mobile-nav="menu" class="mobile-nav-link font-brand font-bold text-sm text-forest px-3 py-0.5 rounded-full border-2 border-transparent">Menu</a>
+          <a href="#how-to-order" data-mobile-nav="how-to-order" class="mobile-nav-link font-brand font-bold text-sm text-forest px-3 py-0.5 rounded-full border-2 border-transparent">How to order</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- 2. BRANDED WARM-CREAM HERO (Large Rounded Mango Shape + Staggered Baloo 2 Headline) -->
+      <section id="top" class="hero-section relative overflow-hidden flex flex-col justify-between">
+        <!-- Large smooth rounded Mango backdrop behind the rotating food cutouts (desktop; mobile uses stage-locked backdrop) -->
+        <div class="hero-mango-shape hidden lg:block" aria-hidden="true"></div>
+
+        <div class="hero-stage relative flex-1 w-full flex flex-col lg:flex-row justify-start lg:justify-between lg:items-center pt-5 sm:pt-8 pb-5 lg:py-6">
+
+          <!-- Left: Left-Aligned 3-Line Baloo 2 Headline + 3 Deep-Green Doodles + Explore Menu CTA (Shared Left Gutter with Navbar Logo) -->
+          <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 relative z-[15] pointer-events-none">
+            <div class="hero-copy-col pointer-events-auto flex flex-col items-start lg:w-[58%] lg:-mt-3">
+              <h1
+                id="hero-headline"
+                aria-label="Pasta. Wraps. Wings."
+                class="hero-staggered-headline text-forest select-text"
+              >
+                <!-- Line 1: Pasta. + Deep-Green Rigatoni Doodle -->
+                <span class="hero-line hero-line-1">
+                  <span class="hero-line-text-wrap">
+                    <span class="hero-type-ghost" aria-hidden="true">Pasta.</span>
+                    <span class="hero-type-live" data-line-text="Pasta." aria-hidden="true">Pasta.</span>
+                  </span>
+                  <img
+                    src="assets/doodle-rigatoni-green.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="148"
+                    height="102"
+                    decoding="async"
+                    class="hero-doodle hero-doodle-rigatoni"
+                  >
+                </span>
+
+                <!-- Line 2: Wraps. + Hand-Drawn Toasted Wrap Doodle -->
+                <span class="hero-line hero-line-2">
+                  <span class="hero-line-text-wrap">
+                    <span class="hero-type-ghost" aria-hidden="true">Wraps.</span>
+                    <span class="hero-type-live" data-line-text="Wraps." aria-hidden="true">Wraps.</span>
+                  </span>
+                  <svg
+                    viewBox="0 0 140 100"
+                    fill="none"
+                    aria-hidden="true"
+                    class="hero-doodle hero-doodle-wrap"
+                  >
+                    <path
+                      d="M 28 32 L 88 18 C 102 15, 114 28, 110 44 C 107 58, 96 67, 84 71 L 34 83 C 20 86, 10 73, 12 56 C 14 42, 20 34, 28 32 Z"
+                      stroke="#084D34"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M 28 32 C 40 31, 47 45, 45 60 C 43 73, 36 82, 28 83"
+                      stroke="#084D34"
+                      stroke-width="5.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M 20 50 C 26 46, 33 49, 36 55 C 32 61, 25 63, 20 67"
+                      stroke="#084D34"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="29" cy="43" r="2.8" fill="#084D34" />
+                    <circle cx="27" cy="72" r="2.8" fill="#084D34" />
+                    <path d="M 55 34 L 72 48" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 71 29 L 88 43" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 86 25 L 100 37" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 114 14 L 124 4" stroke="#FF7A00" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M 121 26 L 135 20" stroke="#FF7A00" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M 122 39 L 134 39" stroke="#FF7A00" stroke-width="5.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+
+                <!-- Line 3: Wings. + Deep-Green Wing Doodle (flush left with Pasta. and Wraps.) -->
+                <span class="hero-line hero-line-3">
+                  <span class="hero-line-text-wrap">
+                    <span class="hero-type-ghost" aria-hidden="true">Wings.</span>
+                    <span class="hero-type-live" data-line-text="Wings." aria-hidden="true">Wings.</span>
+                  </span>
+                  <img
+                    src="assets/doodle-wing-green.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="136"
+                    height="107"
+                    decoding="async"
+                    class="hero-doodle hero-doodle-wing"
+                  >
+                </span>
+              </h1>
+
+              <!-- Deep-Green Primary Explore Menu CTA -->
+              <div class="mt-4 sm:mt-5 lg:mt-6">
+                <a
+                  href="#menu"
+                  class="inline-flex items-center justify-center gap-2 min-h-[50px] rounded-full bg-forest text-cream border-2 border-forest px-8 sm:px-10 py-3 font-brand font-bold text-base sm:text-lg transition-transform duration-150 hover:bg-forest-hover hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <span>Explore menu</span>
+                  <span class="material-symbols-outlined text-lg text-mango" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Flush-Right Rotating Hand-Held Food Stage (Wrap -> Soda Can -> Pasta Fork) -->
+          <div class="hero-food-stage" aria-live="off">
+            <div class="hero-food-frame">
+              <figure class="hero-food-slide is-active" data-slide-index="0" data-slide-name="Toasted Chicken Wrap">
+                <img
+                  src="assets/hero-wrap.png"
+                  alt="Hand holding a freshly sliced toasted chicken wrap entering from the right"
+                  width="1408"
+                  height="768"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
+                  class="hero-food-img hero-food-img--wrap"
+                >
+              </figure>
+
+              <figure class="hero-food-slide" data-slide-index="1" data-slide-name="Chilled Craft Soda">
+                <img
+                  src="assets/hero-soda.png"
+                  alt="Hand holding a chilled craft lemon soda can with condensation entering from the right"
+                  width="1408"
+                  height="768"
+                  loading="eager"
+                  decoding="async"
+                  class="hero-food-img hero-food-img--soda"
+                >
+              </figure>
+
+              <figure class="hero-food-slide" data-slide-index="2" data-slide-name="Creamy Garlic Pasta Fork">
+                <img
+                  src="assets/hero-pasta-fork.png"
+                  alt="Hand holding a fork twirled with creamy garlic pasta entering from the right"
+                  width="1408"
+                  height="768"
+                  loading="eager"
+                  decoding="async"
+                  class="hero-food-img hero-food-img--pasta"
+                >
+              </figure>
+            </div>
+
+            <!-- Subtle Rotation Controls -->
+            <div class="hero-rotation-controls">
+              <div class="inline-flex items-center gap-1.5" role="group" aria-label="Hero food showcase">
+                <button type="button" class="hero-slide-dot is-active" data-goto-slide="0" aria-label="Show Toasted Chicken Wrap" aria-pressed="true"></button>
+                <button type="button" class="hero-slide-dot" data-goto-slide="1" aria-label="Show Chilled Craft Soda" aria-pressed="false"></button>
+                <button type="button" class="hero-slide-dot" data-goto-slide="2" aria-label="Show Creamy Garlic Pasta" aria-pressed="false"></button>
+              </div>
+              <button
+                id="hero-rotation-pause-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Pause hero image rotation"
+                class="inline-flex items-center gap-1 min-h-[40px] lg:min-h-[34px] rounded-full bg-cream/95 text-forest border-2 border-forest px-3.5 lg:px-3 py-1 font-brand font-bold text-xs hover:bg-cream transition-colors"
+              >
+                <span id="hero-pause-icon" class="material-symbols-outlined text-sm" aria-hidden="true">pause</span>
+                <span id="hero-pause-label">Pause</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. DEEP-GREEN MARQUEE TICKER WITH MANGO YELLOW BALOO 2 TEXT -->
+        <div
+          id="food-ticker"
+          class="ticker-wrapper relative z-30 bg-forest text-mango border-t-2 border-forest overflow-hidden py-3 md:py-3.5 cursor-pointer select-none"
+          data-paused="false"
+          role="region"
+          aria-label="Menu highlights ticker. Press Enter or Space to pause or resume."
+          tabindex="0"
+          title="Click or press Space to pause ticker"
+        >
+          <div class="ticker-track items-center">
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide" aria-hidden="true">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide" aria-hidden="true">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide" aria-hidden="true">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide" aria-hidden="true">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 whitespace-nowrap tracking-wide" aria-hidden="true">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+          </div>
+          <div class="ticker-static items-center justify-center">
+            <span class="font-brand font-extrabold text-lg sm:text-xl md:text-2xl px-5 tracking-wide">PASTA ✦ WRAPS ✦ WINGS ✦ FRIES ✦ DRINKS ✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.5 OUR STORY SECTION (Two-Column Layout · Timed Scroll Reveal · Immediately Before Our Faves) -->
+      <section id="our-story" aria-labelledby="our-story-heading" class="story-section relative bg-cream text-forest py-16 sm:py-20 lg:py-28 overflow-hidden">
+        <div class="max-w-[1560px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+          <!-- Left Column: OUR STORY label + underline (~1.5x desktop), 2-line Baloo 2 Heading, Editable Body Copy, Explore CTA -->
+          <div class="lg:col-span-5 flex flex-col items-start">
+            <!-- 0ms: OUR STORY eyebrow + animated orange underline (left-aligned with headline & button) -->
+            <div class="story-eyebrow-wrap inline-flex flex-col items-start mb-5">
+              <span class="font-brand font-extrabold text-base sm:text-lg lg:text-2xl tracking-[0.12em] text-forest uppercase leading-none">
+                OUR STORY
+              </span>
+              <svg viewBox="0 0 164 14" fill="none" aria-hidden="true" class="story-underline w-[108px] sm:w-[122px] lg:w-[164px] h-3.5 lg:h-4 mt-0.5 overflow-visible">
+                <path
+                  class="story-underline-path"
+                  d="M 2 8 C 46 3, 114 3, 161 9"
+                  stroke="#FF7A00"
+                  stroke-width="5.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <!-- 250ms: Live 2-line Baloo 2 Heading ("From screens" / "to sauce.") -->
+            <h2 id="our-story-heading" class="story-heading font-display font-extrabold text-forest leading-[0.95] tracking-tight mb-6">
+              <span class="block">From screens</span>
+              <span class="block">to <span class="text-tangerine">sauce.</span></span>
+            </h2>
+
+            <!-- Editable Body Copy -->
+            <p class="story-body font-body text-[1.03rem] sm:text-lg lg:text-[1.26rem] text-forest-muted leading-relaxed max-w-[42ch] mb-8 text-pretty">
+              We started out designing brands and building websites. Then we brought that same creative energy to the food we love: pasta, wraps and wings.
+            </p>
+
+            <!-- Explore the menu ↓ Button (links directly to #menu / Our Faves) -->
+            <div class="story-cta-wrap">
+              <a
+                href="#menu"
+                class="inline-flex items-center justify-center gap-2 min-h-[50px] lg:min-h-[56px] rounded-full bg-forest text-cream border-2 border-forest px-7 sm:px-9 lg:px-10 py-3 lg:py-3.5 font-brand font-bold text-base sm:text-lg lg:text-xl transition-transform duration-150 hover:bg-forest-hover hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span>Explore the menu</span>
+                <span aria-hidden="true" class="text-mango text-lg lg:text-xl leading-none">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Kitchen Oval + Mango Peek + Orange Outline + Curly Arrow + Chef Hat + Rigatoni -->
+          <div class="lg:col-span-7 flex items-center justify-center lg:justify-end">
+            <div class="story-visual-wrap relative w-full max-w-[540px] lg:max-w-[755px] aspect-[4/3]">
+
+              <!-- 850ms: Curly Orange Arrow above & slightly left of oval, pointing toward story text -->
+              <svg
+                viewBox="0 0 180 120"
+                fill="none"
+                aria-hidden="true"
+                class="story-curly-arrow"
+              >
+                <path
+                  class="story-arrow-path"
+                  d="M 164 46 C 142 74, 96 76, 86 42 C 79 18, 108 10, 118 30 C 128 52, 92 86, 48 80 C 30 78, 18 68, 12 58"
+                  stroke="#FF7A00"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  class="story-arrow-head"
+                  d="M 28 54 L 10 56 L 16 74"
+                  stroke="#FF7A00"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <!-- 450ms: Mango-Yellow Shape Peeking Behind Top-Right Edge -->
+              <div class="story-mango-peek" aria-hidden="true"></div>
+
+              <!-- 450ms: Oval Kitchen Photo Opening Smoothly from Center -->
+              <div class="story-oval-mask">
+                <img
+                  src="assets/our-story-kitchen.jpg"
+                  alt="Two SAUZLE founders smiling and preparing fresh chicken wraps in the kitchen with creamy rigatoni pasta and glazed wings on the counter"
+                  width="864"
+                  height="640"
+                  loading="eager"
+                  decoding="async"
+                  class="story-kitchen-img"
+                >
+              </div>
+
+              <!-- 450ms: Tangerine-Orange Oval Outline Drawing Around the Photo -->
+              <svg
+                viewBox="0 0 600 440"
+                fill="none"
+                aria-hidden="true"
+                class="story-oval-outline"
+              >
+                <ellipse
+                  class="story-oval-stroke"
+                  cx="300"
+                  cy="220"
+                  rx="288"
+                  ry="208"
+                  stroke="#FF7A00"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <!-- 1400ms: Chef Hat Doodle Overlapping Upper-Right Edge -->
+              <svg
+                viewBox="0 0 130 105"
+                fill="none"
+                aria-hidden="true"
+                class="story-doodle-chef"
+              >
+                <!-- Cream cutout halo so it sits crisply over the oval edge -->
+                <path
+                  d="M 32 58 C 16 54, 14 32, 30 26 C 36 10, 64 10, 72 26 C 88 28, 92 50, 76 58 L 72 80 L 34 76 Z"
+                  fill="#FFF3E4"
+                  stroke="#FFF3E4"
+                  stroke-width="14"
+                  stroke-linejoin="round"
+                />
+                <!-- Deep-green chef hat outline -->
+                <path
+                  d="M 32 58 C 16 54, 14 32, 30 26 C 36 10, 64 10, 72 26 C 88 28, 92 50, 76 58 L 72 80 L 34 76 Z"
+                  fill="#FFF3E4"
+                  stroke="#084D34"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M 34 62 L 74 66" stroke="#084D34" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Tangerine accent rays -->
+                <path d="M 96 22 L 108 10" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" />
+                <path d="M 102 36 L 118 32" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" />
+                <path d="M 100 52 L 114 58" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" />
+              </svg>
+
+              <!-- 1600ms: Rigatoni Doodle Overlapping Lower-Left Edge -->
+              <svg
+                viewBox="0 0 135 110"
+                fill="none"
+                aria-hidden="true"
+                class="story-doodle-rigatoni"
+              >
+                <!-- Cream cutout halo -->
+                <g fill="#FFF3E4" stroke="#FFF3E4" stroke-width="14" stroke-linejoin="round">
+                  <path d="M 22 68 L 78 36 C 88 31, 100 44, 96 58 L 40 90 C 28 95, 16 82, 22 68 Z" />
+                  <path d="M 52 84 L 106 72 C 118 70, 122 86, 114 96 L 60 106 C 48 108, 44 92, 52 84 Z" />
+                </g>
+                <!-- Top rigatoni tube -->
+                <path
+                  d="M 22 68 L 78 36 C 88 31, 100 44, 96 58 L 40 90 C 28 95, 16 82, 22 68 Z"
+                  fill="#FFF3E4"
+                  stroke="#084D34"
+                  stroke-width="4.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="30" cy="79" rx="9" ry="13" transform="rotate(-28 30 79)" fill="#FFF3E4" stroke="#084D34" stroke-width="4.5" />
+                <path d="M 41 64 L 84 40" stroke="#084D34" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M 45 73 L 90 48" stroke="#084D34" stroke-width="3.6" stroke-linecap="round" />
+                <!-- Lower rigatoni tube -->
+                <path
+                  d="M 56 85 L 108 75 C 118 73, 122 88, 114 97 L 64 106"
+                  fill="#FFF3E4"
+                  stroke="#084D34"
+                  stroke-width="4.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M 76 90 L 112 83" stroke="#084D34" stroke-width="3.6" stroke-linecap="round" />
+                <!-- Tangerine accent rays -->
+                <path d="M 16 42 L 10 24" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" />
+                <path d="M 8 54 L 2 48" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" />
+              </svg>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. OUR FAVES MENU SECTION (4 Wavy Cards: Wraps · Wings · Pasta · Orange Juice) -->
+      <section id="menu" aria-labelledby="our-faves-heading" class="faves-section relative bg-cream text-forest py-12 sm:py-16 lg:py-20">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col items-center gap-8 sm:gap-10 lg:gap-12">
+
+          <!-- Centered "Our Faves" Heading with Left-to-Right Reveal & Hand-Drawn Rays -->
+          <div class="faves-heading-wrap">
+            <h2 id="our-faves-heading" class="faves-heading font-display font-extrabold text-forest inline-flex items-center justify-center gap-3 sm:gap-5">
+              <svg viewBox="0 0 46 46" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0">
+                <path d="M 16 10 L 36 18" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M 8 24 L 34 25" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M 14 38 L 35 32" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+              </svg>
+              <span>Our Faves</span>
+              <svg viewBox="0 0 46 46" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0">
+                <path d="M 30 10 L 10 18" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M 38 24 L 12 25" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M 32 38 L 11 32" stroke="#084D34" stroke-width="5.5" stroke-linecap="round" />
+              </svg>
+            </h2>
+          </div>
+
+          <!-- 4 Tall Wavy Cards Grid (4 cols desktop · 2 cols tablet · 1 col phone) -->
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-5 items-stretch">
+
+            <!-- 1. WRAPS (Orange Wavy Card) -->
+            <article class="fave-card" style="--card-delay: 320ms;">
+              <img
+                src="assets/fave-shape-wraps.png"
+                alt=""
+                aria-hidden="true"
+                width="425"
+                height="646"
+                decoding="async"
+                class="fave-card-shape"
+              >
+              <div class="fave-card-inner">
+                <div class="fave-card-media">
+                  <svg viewBox="0 0 46 42" fill="none" aria-hidden="true" class="fave-rays fave-rays-tl">
+                    <path d="M 10 26 L 20 32" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 18 14 L 26 24" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 30 8 L 33 20" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <img
+                    src="assets/fave-wraps.png"
+                    alt="Toasted Chicken Wrap halves stacked with grilled chicken and fresh greens"
+                    width="480"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                    class="fave-food-img fave-food-img--wraps"
+                  >
+                </div>
+
+                <div class="fave-card-copy">
+                  <h3 class="font-brand font-extrabold text-3xl sm:text-[2rem] text-forest leading-none">Wraps</h3>
+                  <p class="font-body font-medium text-sm sm:text-[0.95rem] text-forest leading-snug max-w-[22ch] mx-auto">
+                    Toasted, saucy wraps packed with juicy chicken.
+                  </p>
+                </div>
+
+                <div class="fave-card-cta-wrap">
+                  <button
+                    type="button"
+                    class="add-to-order fave-order-btn"
+                    data-product-id="toasted-chicken-wrap"
+                    data-default-label="Order Wraps →"
+                    aria-label="Order Wraps — Toasted Chicken Wrap, PKR 1,150"
+                  >
+                    <span>Order Wraps →</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. WINGS (Mango Wavy Card) -->
+            <article class="fave-card" style="--card-delay: 540ms;">
+              <img
+                src="assets/fave-shape-wings.png"
+                alt=""
+                aria-hidden="true"
+                width="433"
+                height="646"
+                decoding="async"
+                class="fave-card-shape"
+              >
+              <div class="fave-card-inner">
+                <div class="fave-card-media">
+                  <svg viewBox="0 0 46 42" fill="none" aria-hidden="true" class="fave-rays fave-rays-tr">
+                    <path d="M 16 8 L 13 20" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 28 14 L 20 24" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 36 26 L 26 32" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <img
+                    src="assets/fave-wings.png"
+                    alt="Crispy glazed chicken wings topped with sesame seeds and scallions"
+                    width="480"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                    class="fave-food-img fave-food-img--wings"
+                  >
+                </div>
+
+                <div class="fave-card-copy">
+                  <h3 class="font-brand font-extrabold text-3xl sm:text-[2rem] text-forest leading-none">Wings</h3>
+                  <p class="font-body font-medium text-sm sm:text-[0.95rem] text-forest leading-snug max-w-[22ch] mx-auto">
+                    Crispy, saucy wings with bold flavour and a good kick.
+                  </p>
+                </div>
+
+                <div class="fave-card-cta-wrap">
+                  <button
+                    type="button"
+                    class="add-to-order fave-order-btn"
+                    data-product-id="crispy-wings"
+                    data-default-label="Order Wings →"
+                    aria-label="Order Wings — Crispy Wings, PKR 1,250"
+                  >
+                    <span>Order Wings →</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. PASTA (Orange Wavy Card) -->
+            <article class="fave-card" style="--card-delay: 760ms;">
+              <img
+                src="assets/fave-shape-pasta.png"
+                alt=""
+                aria-hidden="true"
+                width="401"
+                height="646"
+                decoding="async"
+                class="fave-card-shape"
+              >
+              <div class="fave-card-inner">
+                <div class="fave-card-media">
+                  <svg viewBox="0 0 46 42" fill="none" aria-hidden="true" class="fave-rays fave-rays-tr">
+                    <path d="M 16 8 L 13 20" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 28 14 L 20 24" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 36 26 L 26 32" stroke="#FFF3E4" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <img
+                    src="assets/fave-pasta.png"
+                    alt="White bowl of creamy garlic rigatoni pasta with herbs and chili flakes"
+                    width="480"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                    class="fave-food-img fave-food-img--pasta"
+                  >
+                </div>
+
+                <div class="fave-card-copy">
+                  <h3 class="font-brand font-extrabold text-3xl sm:text-[2rem] text-forest leading-none">Pasta</h3>
+                  <p class="font-body font-medium text-sm sm:text-[0.95rem] text-forest leading-snug max-w-[22ch] mx-auto">
+                    Creamy, flavourful pasta that's always a crowd-pleaser.
+                  </p>
+                </div>
+
+                <div class="fave-card-cta-wrap">
+                  <button
+                    type="button"
+                    class="add-to-order fave-order-btn"
+                    data-product-id="creamy-garlic-pasta"
+                    data-default-label="Order Pasta →"
+                    aria-label="Order Pasta — Creamy Garlic Pasta, PKR 1,450"
+                  >
+                    <span>Order Pasta →</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. ORANGE JUICE (Mango Wavy Card) -->
+            <article class="fave-card" style="--card-delay: 980ms;">
+              <img
+                src="assets/fave-shape-juice.png"
+                alt=""
+                aria-hidden="true"
+                width="398"
+                height="646"
+                decoding="async"
+                class="fave-card-shape"
+              >
+              <div class="fave-card-inner">
+                <div class="fave-card-media">
+                  <svg viewBox="0 0 46 42" fill="none" aria-hidden="true" class="fave-rays fave-rays-tr">
+                    <path d="M 16 8 L 13 20" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 28 14 L 20 24" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 36 26 L 26 32" stroke="#084D34" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <img
+                    src="assets/fave-juice.png"
+                    alt="Tall clear glass of fresh chilled orange juice over ice"
+                    width="480"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                    class="fave-food-img fave-food-img--juice"
+                  >
+                </div>
+
+                <div class="fave-card-copy">
+                  <h3 class="font-brand font-extrabold text-[1.7rem] sm:text-[1.85rem] text-forest leading-none">Orange Juice</h3>
+                  <p class="font-body font-medium text-sm sm:text-[0.95rem] text-forest leading-snug max-w-[22ch] mx-auto">
+                    Fresh, zesty orange juice for an instant mood boost.
+                  </p>
+                </div>
+
+                <div class="fave-card-cta-wrap">
+                  <button
+                    type="button"
+                    class="add-to-order fave-order-btn"
+                    data-product-id="orange-juice"
+                    data-default-label="Order Juice →"
+                    aria-label="Order Juice — Fresh Orange Juice, PKR 390"
+                  >
+                    <span>Order Juice →</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOW TO ORDER -->
+      <section id="how-to-order" aria-labelledby="how-to-order-heading" class="bg-cream-container text-forest border-t-2 border-forest py-14 md:py-16">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col gap-8 md:gap-10">
+          <div class="flex flex-col gap-1 max-w-xl">
+            <span class="font-brand font-bold text-xs sm:text-sm text-tangerine uppercase tracking-wider">Quick &amp; Fresh</span>
+            <h2 id="how-to-order-heading" class="font-headline font-extrabold section-headline text-forest text-balance">
+              How to Order
+            </h2>
+            <p class="font-body text-base text-forest-muted text-pretty">
+              Three quick steps from craving to hot takeaway.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+            <article class="flex flex-col justify-between rounded-3xl bg-cream border-2 border-forest p-6 gap-4 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-mango text-forest border-2 border-forest font-brand font-extrabold text-lg tabular-nums">1</span>
+                <span class="material-symbols-outlined text-tangerine text-2xl" aria-hidden="true">restaurant_menu</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-brand font-bold text-xl text-forest">Pick your food</h3>
+                <p class="font-body text-sm text-forest-muted text-pretty">
+                  Choose from Pasta, Wraps, Wings, Fries, or Drinks and tap Add to Bag.
+                </p>
+              </div>
+            </article>
+
+            <article class="flex flex-col justify-between rounded-3xl bg-cream border-2 border-forest p-6 gap-4 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-mango text-forest border-2 border-forest font-brand font-extrabold text-lg tabular-nums">2</span>
+                <span class="material-symbols-outlined text-tangerine text-2xl" aria-hidden="true">shopping_bag</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-brand font-bold text-xl text-forest">Review your bag</h3>
+                <p class="font-body text-sm text-forest-muted text-pretty">
+                  Adjust quantities and check your live PKR subtotal in your takeaway bag.
+                </p>
+              </div>
+            </article>
+
+            <article class="flex flex-col justify-between rounded-3xl bg-cream border-2 border-forest p-6 gap-4 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-mango text-forest border-2 border-forest font-brand font-extrabold text-lg tabular-nums">3</span>
+                <span class="material-symbols-outlined text-tangerine text-2xl" aria-hidden="true">check_circle</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-brand font-bold text-xl text-forest">Confirm your order</h3>
+                <p class="font-body text-sm text-forest-muted text-pretty">
+                  Choose delivery or pickup, enter your details, and lock in your order.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL ORDER NOW CTA BAND (Mango Yellow + Deep Green) -->
+      <section id="order-now" class="bg-mango text-forest border-t-2 border-forest py-14 md:py-20">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 class="font-headline font-extrabold section-display text-forest text-balance">
+              Ready to order?
+            </h2>
+            <p class="font-body text-base sm:text-lg text-forest text-pretty">
+              Jump back up to the menu and build your takeaway bag in seconds.
+            </p>
+          </div>
+
+          <a
+            href="#menu"
+            class="inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-forest text-cream border-2 border-forest px-8 sm:px-10 py-3.5 font-brand font-bold text-base sm:text-lg shrink-0 transition-transform duration-150 hover:bg-forest-hover hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Order now</span>
+            <span class="material-symbols-outlined text-lg text-mango" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. DEEP FOREST GREEN FOOTER (Cream Wordmark + Mango Accents) -->
+    <footer class="bg-forest text-cream border-t-2 border-forest pt-14 footer-safe-pad">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
+        <div class="sm:col-span-2 lg:col-span-4 flex flex-col items-start gap-4">
+          <a href="#top" class="inline-flex items-center rounded-md" aria-label="SAUZLE home">
+            <img
+              src="assets/sauzle-logo-cream.png"
+              alt="SAUZLE"
+              width="142"
+              height="53"
+              loading="lazy"
+              decoding="async"
+              class="w-[122px] sm:w-[142px] h-auto object-contain block"
+            >
+          </a>
+          <p class="font-body text-sm sm:text-base text-cream-muted max-w-sm text-pretty">
+            Pasta. Wraps. Wings. Cooked fresh to order for takeaway.
+          </p>
+          <a
+            href="#menu"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-mango text-forest border-2 border-mango px-5 py-2 font-brand font-bold text-sm sm:text-base transition-transform duration-150 hover:bg-mango-hover hover:-translate-y-0.5"
+          >
+            <span>Order now</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-2">
+          <h3 class="font-brand font-bold text-lg text-mango">Contact</h3>
+          <p id="footer-phone" class="font-body text-sm text-cream-muted"></p>
+          <p id="footer-email" class="font-body text-sm text-cream-muted"></p>
+          <p id="footer-address" class="font-body text-sm text-cream-muted"></p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-2">
+          <h3 class="font-brand font-bold text-lg text-mango">Socials</h3>
+          <p id="footer-instagram" class="font-body text-sm text-cream-muted"></p>
+          <p id="footer-tiktok" class="font-body text-sm text-cream-muted"></p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-2">
+          <h3 class="font-brand font-bold text-lg text-mango">Opening hours</h3>
+          <p id="footer-hours-weekday" class="font-body text-sm text-cream-muted tabular-nums"></p>
+          <p id="footer-hours-weekend" class="font-body text-sm text-cream-muted tabular-nums"></p>
+          <p id="footer-copyright" class="font-body text-sm text-cream-muted/80 pt-2"></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- STICKY MOBILE "VIEW BAG" BAR -->
+  <div id="mobile-sticky-bag-bar" class="hidden md:hidden fixed inset-x-4 z-40 mobile-sticky-bag-bar">
+    <button
+      id="mobile-view-bag-btn"
+      type="button"
+      class="w-full min-h-[52px] rounded-full bg-forest text-cream border-2 border-forest shadow-lg px-5 py-3 flex items-center justify-between gap-2 font-brand font-bold text-base"
+    >
+      <span class="inline-flex items-center gap-2">
+        <span class="material-symbols-outlined text-lg text-mango" aria-hidden="true">shopping_bag</span>
+        <span>View bag</span>
+        <span
+          id="mobile-sticky-count"
+          class="inline-flex items-center justify-center min-w-6 h-6 rounded-full bg-mango text-forest px-1.5 font-body text-xs font-bold tabular-nums"
+        >0</span>
+      </span>
+      <span id="mobile-sticky-subtotal" class="font-brand font-extrabold text-base text-mango tabular-nums">PKR 0</span>
+    </button>
+  </div>
+
+  <!-- BAG / CHECKOUT / DEMO CONFIRMATION OVERLAY (Cream Surfaces · Deep Green Text & Primary Buttons) -->
+  <div id="bag-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-forest/65 backdrop-blur-[2px]" aria-hidden="true"></div>
+
+  <aside
+    id="bag-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    class="hidden drawer-panel z-50 bg-cream text-forest flex flex-col shadow-2xl"
+  >
+    <!-- Drawer Header -->
+    <div class="bg-forest text-cream border-b-2 border-forest px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 rounded-t-[1.35rem] sm:rounded-none">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl text-mango" aria-hidden="true">shopping_bag</span>
+        <h2 id="drawer-title" class="font-brand font-extrabold text-2xl text-cream">Your Bag</h2>
+      </div>
+      <button
+        id="drawer-close-btn"
+        type="button"
+        aria-label="Close bag"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream text-forest border-2 border-cream hover:bg-mango hover:border-mango transition-colors"
+      >
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Body -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-5 sm:p-6 flex flex-col gap-6">
+
+      <!-- VIEW 1: EMPTY BAG -->
+      <div id="drawer-empty" class="flex-1 flex flex-col items-center justify-center text-center gap-4 py-10">
+        <div class="w-16 h-16 rounded-full bg-mango border-2 border-forest flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl text-forest" aria-hidden="true">shopping_bag</span>
+        </div>
+        <h3 class="font-brand font-extrabold text-2xl text-forest">Your bag is empty</h3>
+        <p class="font-body text-sm sm:text-base text-forest-muted max-w-xs text-pretty">
+          Add Pasta, Wraps, Wings, Fries, or Drinks from the menu to start your takeaway order.
+        </p>
+        <button
+          id="empty-back-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-forest text-cream border-2 border-forest px-6 py-3 font-brand font-bold text-base hover:bg-forest-hover"
+        >
+          Back to Menu
+        </button>
+      </div>
+
+      <!-- VIEW 2: REVIEW BAG -->
+      <div id="drawer-bag-view" class="hidden flex flex-col gap-5">
+        <div id="drawer-items-list" class="flex flex-col gap-3.5"></div>
+
+        <div class="rounded-2xl bg-cream-container border-2 border-forest p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-body font-medium text-base text-forest-muted">Subtotal</span>
+            <span id="drawer-subtotal" class="font-brand font-extrabold text-2xl text-forest tabular-nums">PKR 0</span>
+          </div>
+          <p class="font-body text-xs sm:text-sm text-forest-muted">
+            Delivery fee or pickup counter details are shown at checkout.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button
+            id="go-to-checkout-btn"
+            type="button"
+            class="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-full bg-forest text-cream border-2 border-forest px-6 py-3 font-brand font-bold text-base hover:bg-forest-hover"
+          >
+            <span>Continue to Checkout</span>
+            <span class="material-symbols-outlined text-lg text-mango" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button
+            id="bag-continue-menu-btn"
+            type="button"
+            class="w-full min-h-[46px] inline-flex items-center justify-center rounded-full bg-cream-container text-forest border-2 border-forest px-6 py-2.5 font-brand font-bold text-sm hover:bg-cream-high"
+          >
+            Back to Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: CHECKOUT FORM -->
+      <form id="drawer-checkout-view" class="hidden flex flex-col gap-4" novalidate>
+        <button
+          id="back-to-bag-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 self-start min-h-[40px] font-brand font-bold text-sm text-forest hover:underline rounded-sm px-1"
+        >
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          <span>Edit bag</span>
+        </button>
+
+        <!-- Demo Notice -->
+        <div class="rounded-xl bg-cream-container border border-forest/40 px-3.5 py-2.5 flex items-start gap-2">
+          <span class="material-symbols-outlined text-lg text-tangerine shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <span id="demo-mode-notice" class="font-body text-xs sm:text-sm text-forest-muted"></span>
+        </div>
+
+        <!-- Fulfillment Selector -->
+        <fieldset id="fulfillment-group" class="flex flex-col gap-2">
+          <legend class="font-body font-semibold text-sm text-forest">Fulfillment</legend>
+          <div id="fulfillment-options" class="grid grid-cols-2 gap-2"></div>
+        </fieldset>
+
+        <!-- Full Name -->
+        <div class="flex flex-col gap-1.5">
+          <label for="checkout-name" class="font-body font-semibold text-sm text-forest">Full name *</label>
+          <input
+            id="checkout-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="err-name"
+            placeholder="e.g. Ayesha Khan"
+            class="w-full min-h-[46px] rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-base text-forest placeholder:text-forest-muted/70"
+          >
+          <span id="err-name" role="alert" class="hidden font-body font-semibold text-xs text-error">Please enter your full name.</span>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="flex flex-col gap-1.5">
+          <label for="checkout-phone" class="font-body font-semibold text-sm text-forest">Phone number *</label>
+          <input
+            id="checkout-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            aria-describedby="err-phone"
+            placeholder="e.g. 0300-1234567"
+            class="w-full min-h-[46px] rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-base text-forest placeholder:text-forest-muted/70 tabular-nums"
+          >
+          <span id="err-phone" role="alert" class="hidden font-body font-semibold text-xs text-error">Please enter a valid phone number (at least 7 digits).</span>
+        </div>
+
+        <!-- Delivery Fields -->
+        <div id="delivery-fields" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="checkout-area" class="font-body font-semibold text-sm text-forest">Service area (Demo)</label>
+            <select
+              id="checkout-area"
+              name="area"
+              class="w-full min-h-[46px] rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-base text-forest"
+            ></select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="checkout-address" class="font-body font-semibold text-sm text-forest">Delivery address *</label>
+            <input
+              id="checkout-address"
+              name="address"
+              type="text"
+              autocomplete="street-address"
+              aria-describedby="err-address"
+              placeholder="House, street, and nearby landmark"
+              class="w-full min-h-[46px] rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-base text-forest placeholder:text-forest-muted/70"
+            >
+            <span id="err-address" role="alert" class="hidden font-body font-semibold text-xs text-error">Please enter your delivery address.</span>
+          </div>
+        </div>
+
+        <!-- Pickup Info Box -->
+        <div id="pickup-info-box" class="hidden rounded-xl bg-cream-container border-2 border-forest p-3.5 flex flex-col gap-1">
+          <span class="font-body font-semibold text-sm text-forest">Pickup counter (Demo)</span>
+          <span id="pickup-address-text" class="font-body text-xs sm:text-sm text-forest-muted"></span>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="flex flex-col gap-1.5">
+          <label for="checkout-payment" class="font-body font-semibold text-sm text-forest">Payment method (Demo)</label>
+          <select
+            id="checkout-payment"
+            name="payment"
+            class="w-full min-h-[46px] rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-base text-forest"
+          ></select>
+        </div>
+
+        <!-- Optional Order Notes -->
+        <div class="flex flex-col gap-1.5">
+          <label for="checkout-notes" class="font-body font-semibold text-sm text-forest">Order notes (optional)</label>
+          <textarea
+            id="checkout-notes"
+            name="notes"
+            rows="2"
+            placeholder="Extra chili, cutlery, or gate instructions..."
+            class="w-full rounded-xl bg-cream-container border-2 border-forest px-4 py-2.5 font-body text-sm text-forest placeholder:text-forest-muted/70"
+          ></textarea>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="rounded-2xl bg-cream-container border-2 border-forest p-4 flex flex-col gap-2">
+          <h3 class="font-brand font-bold text-lg text-forest">Order summary</h3>
+          <div id="checkout-summary-items" class="flex flex-col gap-1 font-body text-sm text-forest-muted"></div>
+          <div class="border-t border-outline-variant pt-2 mt-1 flex flex-col gap-1">
+            <div class="flex justify-between font-body text-sm text-forest-muted">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="tabular-nums">PKR 0</span>
+            </div>
+            <div id="checkout-fee-row" class="flex justify-between font-body text-sm text-forest-muted">
+              <span>Delivery fee (Placeholder)</span>
+              <span id="checkout-fee" class="tabular-nums">PKR 0</span>
+            </div>
+            <div class="flex justify-between font-brand font-extrabold text-lg text-forest pt-1">
+              <span>Total</span>
+              <span id="checkout-total" class="tabular-nums">PKR 0</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="place-order-btn"
+          type="submit"
+          class="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-forest text-cream border-2 border-forest px-6 py-3.5 font-brand font-bold text-base hover:bg-forest-hover"
+        >
+          <span>Place Demo Order</span>
+          <span class="material-symbols-outlined text-lg text-mango" aria-hidden="true">check_circle</span>
+        </button>
+      </form>
+
+      <!-- VIEW 4: DEMO ORDER CONFIRMATION -->
+      <div id="drawer-confirmation-view" class="hidden flex flex-col gap-5">
+        <div class="rounded-2xl bg-mango text-forest border-2 border-forest p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="inline-flex items-center rounded-full bg-forest text-cream px-3 py-1 font-brand font-bold text-xs">
+              Demo Confirmation · Not a Real Order
+            </span>
+            <span id="confirm-order-number" class="font-brand font-extrabold text-lg tabular-nums">#SZ-0000</span>
+          </div>
+          <h3 class="font-brand font-extrabold text-2xl sm:text-3xl text-forest">Demo order preview</h3>
+          <p id="confirm-eta" class="font-body text-sm sm:text-base text-forest"></p>
+          <p class="font-body text-xs text-forest/90 border-t border-forest/25 pt-2 mt-1">
+            This is a local preview only. No order was sent to a kitchen and no payment was processed.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-cream-container border-2 border-forest p-4 flex flex-col gap-3">
+          <h4 class="font-brand font-bold text-lg text-forest">Summary</h4>
+          <div id="confirm-customer-details" class="font-body text-sm text-forest-muted flex flex-col gap-1"></div>
+          <div id="confirm-items-list" class="border-t border-outline-variant pt-2 flex flex-col gap-1"></div>
+          <div class="border-t border-outline-variant pt-2 flex justify-between font-brand font-extrabold text-lg text-forest">
+            <span>Total (Demo)</span>
+            <span id="confirm-total" class="tabular-nums">PKR 0</span>
+          </div>
+        </div>
+
+        <button
+          id="confirm-done-btn"
+          type="button"
+          class="w-full min-h-[50px] inline-flex items-center justify-center rounded-full bg-forest text-cream border-2 border-forest px-6 py-3 font-brand font-bold text-base hover:bg-forest-hover"
+        >
+          Back to Menu
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
