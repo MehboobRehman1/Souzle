@@ -91,9 +91,92 @@
     observer.observe(section);
   }
 
+  function initReviewsReveal() {
+    const reviewsSection = document.getElementById('reviews');
+    const headerArtwork = document.getElementById('reviews-header-artwork');
+    const cardsRow = document.getElementById('reviews-cards-row');
+    if (!reviewsSection || !headerArtwork || !cardsRow) return;
+    const cards = Array.from(reviewsSection.querySelectorAll('.review-card'));
+
+    if (reducedMotionQuery.matches || typeof IntersectionObserver === 'undefined') {
+      reviewsSection.classList.add('is-revealed');
+      cards.forEach((c) => c.classList.add('is-revealed'));
+      return;
+    }
+
+    let headingStarted = false;
+    let headingStartedAt = 0;
+    let desktopRowVisible = false;
+    let desktopCardsTriggered = false;
+
+    function maybeTriggerDesktopCards() {
+      if (desktopCardsTriggered || !headingStarted || !desktopRowVisible) return;
+      desktopCardsTriggered = true;
+
+      // Ensure the heading sequence has visibly started before the card row begins
+      const elapsed = performance.now() - headingStartedAt;
+      const waitMs = Math.max(0, 420 - elapsed);
+      const activateCards = () => cards.forEach((c) => c.classList.add('is-revealed'));
+      if (waitMs === 0) activateCards();
+      else setTimeout(activateCards, waitMs);
+    }
+
+    // 1. Observe the actual heading artwork (wrap doodle + "Good food. Good words.")
+    // Start only when ~50% of the artwork is inside the real viewport (rootMargin: '0px')
+    const headerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            headingStarted = true;
+            headingStartedAt = performance.now();
+            reviewsSection.classList.add('is-revealed');
+            headerObserver.disconnect();
+            maybeTriggerDesktopCards();
+          }
+        });
+      },
+      { threshold: [0.5, 0.75, 1.0], rootMargin: '0px' }
+    );
+    headerObserver.observe(headerArtwork);
+
+    // 2. Desktop (>=768px): Observe the actual card row; start Wrap -> Pasta -> Wings
+    // only after heading reveal has started AND the card row is visibly inside the viewport
+    const rowObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth < 768) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            desktopRowVisible = true;
+            rowObserver.disconnect();
+            maybeTriggerDesktopCards();
+          }
+        });
+      },
+      { threshold: [0.25, 0.5, 0.75], rootMargin: '0px' }
+    );
+    rowObserver.observe(cardsRow);
+
+    // 3. Narrow phones (<768px): reveal each stacked card individually as it enters view
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth >= 768) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px' }
+    );
+
+    cards.forEach((card) => cardObserver.observe(card));
+  }
+
   function initOurFavesReveal() {
     initSectionReveal('our-story', 0.25);
     initSectionReveal('menu', 0.25);
+    initReviewsReveal();
   }
 
   // =========================================================

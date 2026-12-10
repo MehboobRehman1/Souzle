@@ -925,6 +925,83 @@ body {
 }
 
 /* =========================================================
+   SAMPLE REVIEWS SECTION ("Good food. Good words.")
+   - 6 individual transparent PNG layers on cream background
+   - One-time scroll reveal sequence:
+     1. Wrap doodle: 450ms L->R mask + subtle tilt settle (0ms)
+     2. Main heading: 650ms L->R mask (150ms)
+     3. Sample reviews: fade + 8px rise (560ms)
+     4. Cards (Wrap -> Pasta -> Wings): 550ms top->bottom mask
+        + slight upward settle, 160ms apart (680ms / 840ms / 1000ms)
+   - On narrow phones (<768px), each card reveals on its own view entry
+   ========================================================= */
+.reviews-doodle-wrap {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transform: rotate(-7deg);
+  transition:
+    clip-path 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+    opacity 320ms ease 0ms,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+
+.reviews-heading-wrap {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.15;
+  transition:
+    clip-path 650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+    opacity 420ms ease 150ms;
+}
+
+.reviews-sample-wrap {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 420ms ease 560ms,
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1) 560ms;
+}
+
+.reviews-section.is-revealed .reviews-doodle-wrap {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.reviews-section.is-revealed .reviews-heading-wrap {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.reviews-section.is-revealed .reviews-sample-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Outer .review-card keeps full unclipped bounding box so IntersectionObserver fires reliably;
+   inner .review-card-inner carries the top-to-bottom mask reveal and upward settle. */
+.review-card-inner {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+    opacity 400ms ease 0ms,
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+
+@media (min-width: 768px) {
+  .review-card-inner {
+    transition-delay: var(--review-delay, 0ms), var(--review-delay, 0ms), var(--review-delay, 0ms);
+  }
+}
+
+.review-card.is-revealed .review-card-inner {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
    REDUCED MOTION — CLEAN STATIC LAYOUT
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -976,7 +1053,11 @@ body {
   .story-arrow-path,
   .story-arrow-head,
   .story-doodle-chef,
-  .story-doodle-rigatoni {
+  .story-doodle-rigatoni,
+  .reviews-doodle-wrap,
+  .reviews-heading-wrap,
+  .reviews-sample-wrap,
+  .review-card-inner {
     clip-path: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;

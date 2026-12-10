@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const PORT = Number(process.env.PORT) || 4173;
 const ROOT = __dirname;
@@ -17,6 +18,8 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
+
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg']);
 
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || '/').split('?')[0];
@@ -37,10 +40,29 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': ext === '.png' ? 'public, max-age=3600' : 'no-cache',
-    });
+      'Cache-Control': ext === '.png' || ext === '.jpg' ? 'public, max-age=3600' : 'no-cache',
+    };
+
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    if (COMPRESSIBLE_EXTS.has(ext) && acceptEncoding.includes('br')) {
+      headers['Content-Encoding'] = 'br';
+      headers['Vary'] = 'Accept-Encoding';
+      res.writeHead(200, headers);
+      fs.createReadStream(fullPath).pipe(zlib.createBrotliCompress()).pipe(res);
+      return;
+    }
+
+    if (COMPRESSIBLE_EXTS.has(ext) && acceptEncoding.includes('gzip')) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      res.writeHead(200, headers);
+      fs.createReadStream(fullPath).pipe(zlib.createGzip({ level: 9 })).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, headers);
     fs.createReadStream(fullPath).pipe(res);
   });
 });
